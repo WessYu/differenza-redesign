@@ -1,8 +1,8 @@
-# Differenza — site e agenda
+# Differenza
 
-Redesign completo do site do Differenza Espaço de Beleza, com experiência responsiva, solicitação de agendamentos, persistência local e painel administrativo protegido.
+Redesign do site do Differenza Espaço de Beleza, com agendamento, painel administrativo e persistência local.
 
-## Executar
+## Executando localmente
 
 Requer Node.js 20 ou superior.
 
@@ -10,9 +10,9 @@ Requer Node.js 20 ou superior.
 npm start
 ```
 
-Abra `http://localhost:3000`. O terminal exibirá o token temporário para acessar `http://localhost:3000/admin.html`.
+A aplicação fica disponível em `http://localhost:3000`.
 
-Para definir um token permanente no PowerShell:
+Para definir um token administrativo no PowerShell:
 
 ```powershell
 $env:DIFFERENZA_ADMIN_TOKEN="troque-por-um-token-seguro"
@@ -21,13 +21,13 @@ npm start
 
 ## Funcionalidades
 
-- Site premium e responsivo com conteúdo real do Differenza
-- Filtro de serviços e fluxo de agendamento em modal
+- Filtro de serviços
+- Solicitação de agendamento
 - API REST para criar, listar e atualizar solicitações
-- Protocolo único e continuação da conversa pelo WhatsApp
+- Continuação do atendimento pelo WhatsApp
 - Painel com métricas, filtros e gestão de status
 - Persistência em `data/appointments.json`
-- Proteções HTTP, limite de payload, rate limiting e validação no servidor
+- Validação no servidor, limite de payload e rate limiting
 
 ## API
 
@@ -36,4 +36,4 @@ npm start
 - `GET /api/appointments` — requer `X-Admin-Token`
 - `PATCH /api/appointments/:id` — requer `X-Admin-Token`
 
-Em produção, use HTTPS, configure `DIFFERENZA_ADMIN_TOKEN` e substitua o armazenamento JSON por banco de dados gerenciado.
+Em produção, configure HTTPS, um token administrativo e um banco de dados adequado.
