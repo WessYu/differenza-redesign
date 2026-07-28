@@ -1,39 +1,59 @@
-# Differenza
+# Differenza — Redesign
 
-Redesign do site do Differenza Espaço de Beleza, com agendamento, painel administrativo e persistência local.
+<p align="center">
+  <img src="https://raw.githubusercontent.com/WessYu/WessYu/main/readme-assets/differenza-redesign-cover.svg" alt="Differenza Redesign" width="100%" />
+</p>
+
+<p align="center"><strong>Redesign de experiência para salão e barbearia com serviços, agendamento e gestão de atendimentos.</strong></p>
+
+<p align="center"><a href="https://wessyu.github.io/differenza-redesign/">Live Demo</a> · <a href="https://wessyu-arquivo.vercel.app/">Portfólio</a></p>
+
+## Demo
+
+<p align="center"><img src="https://raw.githubusercontent.com/WessYu/WessYu/main/readme-assets/differenza-redesign-demo.gif" alt="Fluxo animado do Differenza" width="720" /></p>
+
+## Interface
+
+<p align="center"><img src="https://raw.githubusercontent.com/WessYu/WESSYU-ARQUIVO/main/public/projects/differenza/after.webp" alt="Redesign do Differenza" width="100%" /></p>
+
+## Sobre
+
+O projeto revisa uma interface anterior com foco em **hierarquia, clareza, navegação e percepção premium**. Além do redesign visual, a aplicação possui fluxo de agendamento e uma área administrativa para acompanhar solicitações.
+
+## Funcionalidades
+
+- catálogo e filtro de serviços;
+- solicitação de agendamento;
+- continuidade do atendimento pelo WhatsApp;
+- API REST para criar e gerenciar solicitações;
+- painel com métricas, filtros e status;
+- persistência em `data/appointments.json`;
+- validação no servidor;
+- rate limiting;
+- layout responsivo.
 
 ## Executando localmente
 
-Requer Node.js 20 ou superior.
-
-```powershell
+```bash
+git clone https://github.com/WessYu/differenza-redesign.git
+cd differenza-redesign
 npm start
 ```
 
 A aplicação fica disponível em `http://localhost:3000`.
 
-Para definir um token administrativo no PowerShell:
-
-```powershell
-$env:DIFFERENZA_ADMIN_TOKEN="troque-por-um-token-seguro"
-npm start
-```
-
-## Funcionalidades
-
-- Filtro de serviços
-- Solicitação de agendamento
-- API REST para criar, listar e atualizar solicitações
-- Continuação do atendimento pelo WhatsApp
-- Painel com métricas, filtros e gestão de status
-- Persistência em `data/appointments.json`
-- Validação no servidor, limite de payload e rate limiting
-
 ## API
 
-- `GET /api/health`
-- `POST /api/appointments`
-- `GET /api/appointments` — requer `X-Admin-Token`
-- `PATCH /api/appointments/:id` — requer `X-Admin-Token`
+```text
+GET   /api/health
+POST  /api/appointments
+GET   /api/appointments
+PATCH /api/appointments/:id
+```
 
-Em produção, configure HTTPS, um token administrativo e um banco de dados adequado.
+As rotas administrativas exigem `X-Admin-Token`.
+
+## Autor
+
+**Wesley Cruz**  
+[GitHub](https://github.com/WessYu) · [Portfólio](https://wessyu-arquivo.vercel.app/)
